@@ -1,141 +1,251 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap");
 
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
+.body {
+  font-family: "Inter", sans-serif;
+  background: #fafafa;
+  color: #1a1a1a;
   min-height: 100vh;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  overflow-x: hidden;
+  position: relative;
 }
 
-.main {
-  display: flex;
-  min-height: 100vh;
+.heroContainer {
+  max-width: 1200px;
   width: 100%;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logoContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 3rem;
+  animation: fadeInDown 1s ease-out;
+}
+
+.logo {
+  width: 120px;
+  height: 140px;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.pickShape {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.pickBg {
+  fill: none;
+  stroke: #ff6b35;
+  stroke-width: 3;
+  filter: drop-shadow(0 2px 8px rgba(255, 107, 53, 0.3));
+}
+
+.circuitPath {
+  stroke: #ff6b35;
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: circuitGlow 2s ease-in-out infinite;
+}
+
+@keyframes circuitGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px rgba(255, 107, 53, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.9));
+  }
+}
+
+.logoText {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 4px;
+  color: #1a1a1a;
+}
+
+.heroContent {
+  animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.headline {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 4.5rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: #1a1a1a;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.headlineHighlight {
+  color: #ff6b35;
+  display: inline-block;
+}
+
+.subheadline {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: #4a4a4a;
   max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  margin: 0 auto 3rem;
+  font-weight: 400;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
+.ctaButton {
+  display: inline-block;
+  padding: 1.2rem 3rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
+  color: #ffffff;
+  background: #ff6b35;
+  border: none;
+  border-radius: 0.25rem;
   cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+  position: relative;
+  overflow: hidden;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.ctaButton::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.ctaButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+  background: #ff5722;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.ctaButton:hover::before {
+  left: 100%;
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
+.ctaButton:active {
+  transform: translateY(-1px);
+}
 
-  .intro {
-    gap: 16px;
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
   }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@media (prefers-color-scheme: dark) {
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Background accent elements */
+.bgAccent1,
+.bgAccent2 {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 107, 53, 0.05) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bgAccent1 {
+  top: -250px;
+  right: -250px;
+}
+
+.bgAccent2 {
+  bottom: -250px;
+  left: -250px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .headline {
+    font-size: 3rem;
+  }
+
+  .logoText {
+    font-size: 2rem;
+  }
+
+  .subheadline {
+    font-size: 1.1rem;
+    padding: 0 1rem;
+  }
+
+  .ctaButton {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+
   .logo {
-    filter: invert();
+    width: 100px;
+    height: 120px;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .gallery {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
   }
 }
+
+@media (max-width: 480px) {
+  .headline {
+    font-size: 2.2rem;
+  }
+
+  .logoText {
+    font-size: 1.6rem;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .galleryTitle {
+    font-size: 2rem;
+  }
+}
+
+/* Gallery Section */

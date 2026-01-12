@@ -1,0 +1,60 @@
+.gallerySection {
+  background: #ffffff;
+  padding: 5rem 2rem;
+  border-top: 1px solid #e5e5e5;
+}
+
+.galleryContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.galleryTitle {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 3rem;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.gallerySubtitle {
+  font-size: 1.1rem;
+  color: #4a4a4a;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.galleryItem {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  aspect-ratio: 4 / 3;
+  transition: all 0.3s ease;
+}
+
+.galleryItem:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+  border-color: #ff6b35;
+}
+
+.galleryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.galleryItem:hover .galleryImage {
+  transform: scale(1.05);
+}

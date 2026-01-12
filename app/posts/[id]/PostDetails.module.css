@@ -1,0 +1,145 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap");
+
+.main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.article {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.header {
+  padding: 3rem 3rem 2rem;
+  border-bottom: 1px solid #e5e5e5;
+  background: linear-gradient(to bottom, #fafafa 0%, #ffffff 100%);
+}
+
+.title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 3rem;
+  line-height: 1.2;
+  color: #1a1a1a;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #4a4a4a;
+}
+
+.category {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  background: #ff6b35;
+  color: #ffffff;
+  border-radius: 0.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.75rem;
+}
+
+.author {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.author::before {
+  content: "✍️";
+  margin-right: 0.5rem;
+}
+
+.readTime {
+  color: #4a4a4a;
+}
+
+.readTime::before {
+  content: "🕒";
+  margin-right: 0.5rem;
+}
+
+.content {
+  padding: 3rem;
+}
+
+.excerpt {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: #1a1a1a;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  padding-left: 1.5rem;
+  border-left: 4px solid #ff6b35;
+}
+
+.body {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: #4a4a4a;
+  white-space: pre-wrap;
+}
+
+.body p {
+  margin-bottom: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main {
+    padding: 1rem;
+  }
+
+  .header {
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .meta {
+    gap: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .content {
+    padding: 2rem 1.5rem;
+  }
+
+  .excerpt {
+    font-size: 1.1rem;
+    padding-left: 1rem;
+  }
+
+  .body {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .excerpt {
+    font-size: 1rem;
+  }
+}
